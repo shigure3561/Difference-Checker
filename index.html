@@ -17,7 +17,24 @@
 
 .privacy-footer a:hover {
     text-decoration: underline;
-}</style></head><body><main class="wrap"><header class="top"><div class="brand"><span class="logo">±</span>Diff Studio</div><div class="topactions"><button id="lang" type="button">English</button><button id="theme" type="button">☾ ダーク</button></div></header><section class="hero"><h1 data-i="title">違いを、ひと目で。</h1><p data-i="subtitle">文章やコードを貼り付けて、変更箇所をすばやく比較。処理はすべてブラウザ内で完結します。</p></section><section class="card"><div class="editors"><div><div class="editor-head"><strong data-i="before">変更前</strong><button id="clearLeft" type="button" data-i="clearLeft">左をクリア</button></div><textarea id="left" spellcheck="false" aria-label="変更前" placeholder="変更前のテキスト"></textarea></div><div><div class="editor-head"><strong data-i="after">変更後</strong><button id="clearRight" type="button" data-i="clearRight">右をクリア</button></div><textarea id="right" spellcheck="false" aria-label="変更後" placeholder="変更後のテキスト"></textarea></div></div><div class="toolbar"><div class="actions"><button id="swap" type="button" data-i="swap">⇄ 入れ替え</button><button id="clearBoth" type="button" data-i="clearBoth">両方クリア</button></div><div class="mode"><label for="mode" data-i="mode">比較モード</label><select id="mode"><option value="line" data-i="lineMode">行単位</option><option value="char" data-i="charMode">文字単位</option></select></div><button id="compare" class="primary" type="button" data-i="compare">差分を比較 →</button></div></section><section class="card result"><div class="result-head"><div><h2 data-i="result">比較結果</h2><div id="status" class="status" aria-live="polite"></div></div><button id="copy" type="button" data-i="copy">結果をコピー</button></div><div class="legend"><span><i class="dot add"></i><span data-i="added">追加</span></span><span><i class="dot del"></i><span data-i="deleted">削除</span></span></div><div id="diff" class="diff" aria-label="比較結果"><div class="empty" data-i="empty">テキストを入力して「差分を比較」を押してください。</div></div></section><footer data-i="footer">プライバシーを大切に。入力内容は外部に送信されません。</footer></main><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>
+}
+/* 忍者AdMax 広告エリア */
+.diff-ads {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1280px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.diff-ad {
+    max-width: 100%;
+    text-align: center;
+}
+</style></head><body><main class="wrap"><header class="top"><div class="brand"><span class="logo">±</span>Diff Studio</div><div class="topactions"><button id="lang" type="button">English</button><button id="theme" type="button">☾ ダーク</button></div></header><section class="hero"><h1 data-i="title">違いを、ひと目で。</h1><p data-i="subtitle">文章やコードを貼り付けて、変更箇所をすばやく比較。処理はすべてブラウザ内で完結します。</p></section><section class="card"><div class="editors"><div><div class="editor-head"><strong data-i="before">変更前</strong><button id="clearLeft" type="button" data-i="clearLeft">左をクリア</button></div><textarea id="left" spellcheck="false" aria-label="変更前" placeholder="変更前のテキスト"></textarea></div><div><div class="editor-head"><strong data-i="after">変更後</strong><button id="clearRight" type="button" data-i="clearRight">右をクリア</button></div><textarea id="right" spellcheck="false" aria-label="変更後" placeholder="変更後のテキスト"></textarea></div></div><div class="toolbar"><div class="actions"><button id="swap" type="button" data-i="swap">⇄ 入れ替え</button><button id="clearBoth" type="button" data-i="clearBoth">両方クリア</button></div><div class="mode"><label for="mode" data-i="mode">比較モード</label><select id="mode"><option value="line" data-i="lineMode">行単位</option><option value="char" data-i="charMode">文字単位</option></select></div><button id="compare" class="primary" type="button" data-i="compare">差分を比較 →</button></div></section><section class="card result"><div class="result-head"><div><h2 data-i="result">比較結果</h2><div id="status" class="status" aria-live="polite"></div></div><button id="copy" type="button" data-i="copy">結果をコピー</button></div><div class="legend"><span><i class="dot add"></i><span data-i="added">追加</span></span><span><i class="dot del"></i><span data-i="deleted">削除</span></span></div><div id="diff" class="diff" aria-label="比較結果"><div class="empty" data-i="empty">テキストを入力して「差分を比較」を押してください。</div></div></section><footer data-i="footer">プライバシーを大切に。入力内容は外部に送信されません。</footer></main><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const dict={ja:{title:'違いを、ひと目で。',subtitle:'文章やコードを貼り付けて、変更箇所をすばやく比較。処理はすべてブラウザ内で完結します。',before:'変更前',after:'変更後',clearLeft:'左をクリア',clearRight:'右をクリア',swap:'⇄ 入れ替え',clearBoth:'両方クリア',mode:'比較モード',lineMode:'行単位',charMode:'文字単位',compare:'差分を比較 →',result:'比較結果',copy:'結果をコピー',added:'追加',deleted:'削除',empty:'テキストを入力して「差分を比較」を押してください。',footer:'プライバシーを大切に。入力内容は外部に送信されません。',dark:'☾ ダーク',light:'☀ ライト',leftPlaceholder:'変更前のテキスト',rightPlaceholder:'変更後のテキスト',same:'差分はありません',stats:(a,d)=>`追加 ${a} · 削除 ${d}`,copied:'比較結果をコピーしました',copyFail:'コピーできませんでした。ブラウザの権限を確認してください。',confirm:'両方の入力内容を消去しますか？',large:'差分が大きいため、共通部分の詳細照合を省略しました。',changed:'入力内容が変更されています。再比較してください。',noResult:'先に比較してください。'},en:{title:'Spot every difference.',subtitle:'Compare text or code instantly. Everything stays in your browser.',before:'Before',after:'After',clearLeft:'Clear left',clearRight:'Clear right',swap:'⇄ Swap',clearBoth:'Clear both',mode:'Compare by',lineMode:'Lines',charMode:'Characters',compare:'Compare differences →',result:'Comparison result',copy:'Copy result',added:'Added',deleted:'Removed',empty:'Enter text and click “Compare differences”.',footer:'Privacy first. Your text is never sent to a server.',dark:'☾ Dark',light:'☀ Light',leftPlaceholder:'Original text',rightPlaceholder:'Updated text',same:'No differences',stats:(a,d)=>`Added ${a} · Removed ${d}`,copied:'Comparison copied',copyFail:'Could not copy. Check browser permissions.',confirm:'Clear both inputs?',large:'Large difference: detailed matching was simplified.',changed:'Input changed. Compare again.',noResult:'Compare first.'}};function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}let lang=safeGet('diff-lang')==='en'?'en':'ja',theme=safeGet('diff-theme')==='dark'?'dark':'light',last=null,toastTimer;const t=k=>dict[lang][k];function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});$('left').placeholder=t('leftPlaceholder');$('right').placeholder=t('rightPlaceholder');$('left').setAttribute('aria-label',t('before'));$('right').setAttribute('aria-label',t('after'));$('lang').textContent=lang==='ja'?'English':'日本語';$('theme').textContent=t(theme==='dark'?'light':'dark');if(last)render();}function setTheme(){document.body.classList.toggle('dark',theme==='dark');$('theme').textContent=t(theme==='dark'?'light':'dark')}function notify(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.remove('hidden');toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
 // Longest common subsequence dynamic programming with a bounded fallback for large inputs.
 function diff(a,b){
@@ -55,7 +72,24 @@ function render(){if(!last)return;const {ops,mode,limited}=last;const box=$('dif
 function compare(){const a=$('left').value,b=$('right').value;if(!a&&!b){last=null;$('diff').innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=t('empty');$('diff').append(e);$('status').textContent='';return}const result=compute(a,b);last={...result,mode:$('mode').value,a,b};render()}
 $('compare').addEventListener('click',compare);$('mode').addEventListener('change',()=>{if(last)compare()});$('clearLeft').addEventListener('click',()=>{$('left').value='';invalidate()});$('clearRight').addEventListener('click',()=>{$('right').value='';invalidate()});$('clearBoth').addEventListener('click',()=>{if(($('left').value||$('right').value)&&!confirm(t('confirm')))return;$('left').value='';$('right').value='';invalidate()});$('swap').addEventListener('click',()=>{const a=$('left').value;$('left').value=$('right').value;$('right').value=a;if(last)compare()});function invalidate(){if(last)$('status').textContent=t('changed')}['left','right'].forEach(id=>$(id).addEventListener('input',invalidate));$('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';safeSet('diff-theme',theme);setTheme()});$('lang').addEventListener('click',()=>{lang=lang==='ja'?'en':'ja';safeSet('diff-lang',lang);translate()});$('copy').addEventListener('click',async()=>{if(!last){notify(t('noResult'));return}if(last.a!==$('left').value||last.b!==$('right').value){notify(t('changed'));return}const text=last.mode==='line'?last.ops.map(o=>(o.type==='add'?'+ ':o.type==='del'?'- ':'  ')+o.value).join('\n'):last.ops.map(o=>(o.type==='add'?'+':o.type==='del'?'-':' ')+o.value).join('');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.opacity='0';document.body.append(tmp);tmp.select();const ok=document.execCommand('copy');tmp.remove();if(!ok)throw Error('copy failed')}notify(t('copied'))}catch(e){notify(t('copyFail'))}});setTheme();translate();})();
 </script>
+<!-- 忍者AdMax 広告エリア -->
+<div class="diff-ads">
 
+    <!-- 広告1 -->
+    <div class="diff-ad">
+        <!-- admax -->
+        <script src="https://adm.shinobi.jp/s/8fc5da790b13c136b858b87cd25bab80"></script>
+        <!-- admax -->
+    </div>
+
+    <!-- 広告2 -->
+    <div class="diff-ad">
+        <!-- admax -->
+        <script src="https://adm.shinobi.jp/s/c559fe3f17fc9eb831ea115be9afc2df"></script>
+        <!-- admax -->
+    </div>
+
+</div>
 <!-- プライバシーポリシー -->
 <div class="privacy-footer">
     <a href="https://shigure3561.github.io/Privacy-Policy/"
